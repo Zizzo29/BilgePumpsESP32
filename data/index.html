@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard pompe</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header>
+    <h1>Dashboard pompe</h1>
+
+    <div class="bulk">
+      <button id="btn-all-on" class="manual">ALL ON</button>
+      <label>Timer ALL ON (min)
+        <input type="number" id="all-on-timer" min="1" max="999" value="5">
+      </label>
+      <button id="btn-all-off" class="warn">ALL OFF</button>
+    </div>
+
+    <div class="top-info">
+      <span>Heel: <b id="heel">--</b></span>
+      <span id="conn" class="badge off">Offline</span>
+      <button id="btn-save" class="primary">Salva configurazione</button>
+      <span id="save-msg"></span>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Pompe</h2>
+      <div id="pumps" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Sensori acqua</h2>
+      <div id="sensors" class="grid small"></div>
+    </section>
+
+    <section>
+      <h2>UDP in uscita</h2>
+      <label class="row">
+        <input type="checkbox" id="udp-enabled"> Invio attivo
+      </label>
+      <label class="row">
+        Intervallo invio (s)
+        <input type="number" id="udp-interval" min="1" max="3600">
+      </label>
+      <div id="udp-list"></div>
+      <button id="udp-add">+ Aggiungi IP</button>
+    </section>
+
+    <section>
+      <h2>Heel (ingresso UDP)</h2>
+      <label class="row">
+        <input type="checkbox" id="heel-enabled"> Lettura attiva
+      </label>
+      <label class="row">
+        Porta di ascolto UDP
+        <input type="number" id="heel-port" min="1" max="65535">
+      </label>
+      <p class="hint">Protocollo da definire. Il valore ricevuto compare in alto.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
